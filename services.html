@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alat Pertuturan - SMK Sepagaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght=500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Membuang kotak biru klik telefon */
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Latar belakang angkasa nebula menyerupai index */
+            background: radial-gradient(circle at 30% 20%, #3a0ca3 0%, #050014 60%),
+                        radial-gradient(circle at 80% 80%, #00f5d4 0%, #0a0028 70%),
+                        radial-gradient(circle at 50% 50%, #ff007f 0%, #050014 100%);
+            background-blend-mode: screen;
+            background-attachment: fixed;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem;
+        }
+
+        /* Lapisan Bintang Menggelap (Stars Container) */
+        .space-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ffffff, 0 0 15px #00f5d4;
+            animation: flicker 3s infinite ease-in-out;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Butang Kembali Gempak - Diubah suai untuk Telefon */
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 15;
+            display: inline-block;
+            padding: 8px 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 212, 0.4);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:active {
+            color: #050014;
+            background: linear-gradient(45deg, #00f5d4, #ffee32);
+            box-shadow: 0 0 15px #00f5d4;
+            transform: scale(0.95);
+        }
+
+        /* Header Tajuk - Dioptimumkan Jarak Jari */
+        .header-section {
+            text-align: center;
+            margin-top: 3.5rem;
+            margin-bottom: 1.5rem;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem; /* Diperkecilkan untuk skrin telefon pintar */
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 30%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 8px rgba(0, 245, 212, 0.3));
+        }
+
+        .sub-title {
+            font-size: 0.85rem;
+            color: #ffee32;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px rgba(255, 238, 50, 0.5);
+        }
+
+        /* Layout Utama - Dioptimumkan Penuh untuk Paparan Telefon Menegak */
+        .interactive-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column; /* Reka bentuk telefon mengecil ke bawah */
+            gap: 1.5rem;
+            max-width: 450px;
+            width: 100%;
+            background: rgba(10, 5, 30, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 0, 127, 0.3);
+            padding: 1.5rem 1rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Bahagian Gambar Rajah - Diletakkan di bahagian Atas Skrin Telefon */
+        .diagram-area {
+            order: -1; /* Memaksa imej berada di atas sekali sebelum senarai butang */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem;
+            border-radius: 18px;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2), 0 0 25px rgba(255, 0, 127, 0.15);
+            border: 2px solid rgba(255, 0, 127, 0.2);
+            width: 100%;
+        }
+
+        .diagram-img {
+            max-width: 100%;
+            max-height: 260px; /* Mengehadkan ketinggian di telefon */
+            height: auto;
+            display: block;
+            filter: contrast(1.1);
+        }
+
+        /* Kolum Butang Info - Dipecahkan kepada Grid 2-Kolum di Telefon */
+        .info-column {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 Butang sebaris */
+            gap: 8px;
+            width: 100%;
+        }
+
+        /* Gaya Butang Sentuhan Jari Ringkas & Padat */
+        .info-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.1s ease, background 0.2s ease;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+
+        .info-button .number-circle {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            background: rgba(0, 245, 212, 0.1);
+            border: 1.5px solid #00f5d4;
+            color: #00f5d4;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.75rem;
+            box-shadow: 0 0 6px rgba(0, 245, 212, 0.2);
+        }
+
+        .info-button span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Maklum balas sentuhan jari di telefon */
+        .info-button:active {
+            background: rgba(0, 245, 212, 0.15);
+            border-color: #00f5d4;
+            transform: scale(0.95);
+        }
+
+        .info-button:active .number-circle {
+            background: #00f5d4;
+            color: #050014;
+        }
+
+        /* Kemas kini untuk telefon berskrin ultra kecil */
+        @media (max-width: 350px) {
+            .main-title { font-size: 1.5rem; }
+            .info-button { font-size: 0.7rem; padding: 8px 6px; }
+            .info-button .number-circle { width: 22px; height: 22px; font-size: 0.7rem; }
+            .interactive-container { padding: 1rem 0.5rem; }
+        }
+
+        /* Fungsi desktop sekiranya pengguna membukanya di komputer/PC */
+        @media (min-width: 900px) {
+            .interactive-container {
+                display: grid;
+                grid-template-columns: 280px 1fr 280px;
+                max-width: 1300px;
+                padding: 3rem 2rem;
+            }
+            .diagram-area { order: 0; }
+            .diagram-img { max-height: none; }
+            .info-column { display: flex; flex-direction: column; gap: 12px; }
+            .info-button { font-size: 0.9rem; padding: 12px 18px; }
+            .info-button .number-circle { width: 36px; height: 36px; font-size: 0.95rem; }
+            .main-title { font-size: 2.5rem; }
+            .sub-title { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="space-overlay" id="starsContainer"></div>
+
+    <a href="pilihan.html" class="back-btn">← KEMBALI</a>
+
+    <audio id="speechAudio" preload="auto">
+        <source src="alatpertuturan.mp3" type="audio/mpeg">
+        Browser anda tidak menyokong elemen audio.
+    </audio>
+
+    <div class="header-section">
+        <h1 class="main-title">Alat Pertuturan</h1>
+        <div class="sub-title">Klik nombor di bulatan untuk info</div>
+    </div>
+
+    <div class="interactive-container">
+        
+        <div class="info-column">
+            <button class="info-button" onclick="location.href='page1.html'">
+                <div class="number-circle">1</div>
+                <span>BIBIR ATAS</span>
+            </button>
+            <button class="info-button" onclick="location.href='page2.html'">
+                <div class="number-circle">2</div>
+                <span>BIBIR BAWAH</span>
+            </button>
+            <button class="info-button" onclick="location.href='page3.html'">
+                <div class="number-circle">3</div>
+                <span>GIGI ATAS</span>
+            </button>
+            <button class="info-button" onclick="location.href='page4.html'">
+                <div class="number-circle">4</div>
+                <span>GUSI ATAS</span>
+            </button>
+            <button class="info-button" onclick="location.href='page5.html'">
+                <div class="number-circle">5</div>
+                <span>DEPAN LIDAH</span>
+            </button>
+            <button class="info-button" onclick="location.href='page6.html'">
+                <div class="number-circle">6</div>
+                <span>TENGAH LIDAH</span>
+            </button>
+            <button class="info-button" onclick="location.href='page7.html'">
+                <div class="number-circle">7</div>
+                <span>BELAKANG LIDAH</span>
+            </button>
+        </div>
+
+        <div class="diagram-area">
+            <img src="gambar.jpg" alt="Rajah Alat Pertuturan" class="diagram-img">
+        </div>
+
+        <div class="info-column">
+            <button class="info-button" onclick="location.href='page8.html'">
+                <div class="number-circle">8</div>
+                <span>LELANGIT KERAS</span>
+            </button>
+            <button class="info-button" onclick="location.href='page9.html'">
+                <div class="number-circle">9</div>
+                <span>LELANGIT LEMBUT</span>
+            </button>
+            <button class="info-button" onclick="location.href='page10.html'">
+                <div class="number-circle">10</div>
+                <span>ANAK TEKAK</span>
+            </button>
+            <button class="info-button" onclick="location.href='page11.html'">
+                <div class="number-circle">11</div>
+                <span>EPIGLOTIS</span>
+            </button>
+            <button class="info-button" onclick="location.href='page12.html'">
+                <div class="number-circle">12</div>
+                <span>AKAR LIDAH</span>
+            </button>
+            <button class="info-button" onclick="location.href='page13.html'">
+                <div class="number-circle">13</div>
+                <span>PITA SUARA</span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 1. Animasi Bintang Kelip ---
+        const container = document.getElementById('starsContainer');
+        const starCount = 45; 
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            star.style.animationDuration = `${2 + Math.random() * 2}s`;
+            container.appendChild(star);
+        }
+
+        // --- 2. Sistem Sekatan Audio Menggunakan Session Storage ---
+        const audio = document.getElementById('speechAudio');
+
+        function mainkanAudioAutomasi() {
+            // Memeriksa jika data 'audioDahMain' wujud dalam sesi pelayaran semasa
+            if (sessionStorage.getItem('audioDahMain') === 'true') {
+                console.log("Audio disekat kerana pengguna sudah berinteraksi/kembali ke halaman ini.");
+                padamPengesanInteraksi();
+                return; // Berhenti di sini, tidak akan mainkan audio
+            }
+
+            audio.play().then(() => {
+                console.log("Audio arahan utama pertama kali berjaya dimainkan!");
+                // Simpan status dalam sessionStorage supaya ia tidak dimainkan lagi pada sesi ini
+                sessionStorage.setItem('audioDahMain', 'true');
+                padamPengesanInteraksi();
+            }).catch(error => {
+                console.log("Autoplay awal disekat pelayar. Menunggu interaksi skrin...");
+            });
+        }
+
+        function padamPengesanInteraksi() {
+            document.removeEventListener('click', mainkanAudioAutomasi);
+            document.removeEventListener('touchstart', mainkanAudioAutomasi);
+            document.removeEventListener('mousemove', mainkanAudioAutomasi);
+            window.removeEventListener('scroll', mainkanAudioAutomasi);
+        }
+
+        // Pemicu aksi diletakkan semula untuk mengesan sentuhan pertama pengguna
+        window.addEventListener('load', mainkanAudioAutomasi);
+        document.addEventListener('click', mainkanAudioAutomasi);
+        document.addEventListener('touchstart', mainkanAudioAutomasi);
+        document.addEventListener('mousemove', mainkanAudioAutomasi);
+        window.addEventListener('scroll', mainkanAudioAutomasi);
+    </script>
+</body>
+</html>

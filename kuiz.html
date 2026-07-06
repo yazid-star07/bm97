@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuiz Alat Pertuturan - SMK Sepagaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Latar belakang angkasa nebula yang serasi dengan halaman utama & menu */
+            background: radial-gradient(circle at 30% 20%, #3a0ca3 0%, #050014 60%),
+                        radial-gradient(circle at 80% 80%, #00f5d4 0%, #0a0028 70%),
+                        radial-gradient(circle at 50% 50%, #ff007f 0%, #050014 100%);
+            background-blend-mode: screen;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Lapisan Bintang Menggelap (Stars Container) */
+        .space-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ffffff, 0 0 15px #00f5d4;
+            animation: flicker 3s infinite ease-in-out;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Butang Kembali Gempak - Dioptimumkan untuk Telefon */
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 15;
+            display: inline-block;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 212, 0.4);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.2s ease;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.1);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+            background: linear-gradient(45deg, #00f5d4, #ffee32);
+            color: #050014;
+            box-shadow: 0 0 15px #00f5d4;
+        }
+
+        /* Kad Utama: Dioptimumkan khas untuk skrin menegak telefon */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 5, 30, 0.7); /* Gelap lutsinar premium */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 245, 212, 0.4); /* Sempadan bercahaya cyan */
+            padding: 3rem 1.5rem 2.5rem 1.5rem;
+            border-radius: 28px;
+            text-align: center;
+            width: 88%; /* Lebar ideal untuk skrin telefon */
+            max-width: 400px; /* Menghalang kad menjadi terlalu lebar */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
+                        0 0 30px rgba(0, 245, 212, 0.2);
+            animation: floatingCard 6s ease-in-out infinite;
+        }
+
+        @keyframes floatingCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Tajuk Utama Kuiz */
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            line-height: 1.2;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ffffff 40%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            filter: drop-shadow(0 2px 8px rgba(0, 245, 212, 0.3));
+        }
+
+        /* Teks Penerangan */
+        .desc-text {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Butang Jawab Kuiz Gempak (Tema Neon Pink/Kuning seperti Butang Kuiz di Menu) */
+        .action-button {
+            display: block;
+            padding: 16px 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #050014;
+            background: linear-gradient(45deg, #ff007f, #ffee32);
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+            letter-spacing: 2px;
+            width: 100%;
+            text-transform: uppercase;
+        }
+
+        /* Kesan maklum balas sentuhan jari (Touch feedback) */
+        .action-button:active {
+            transform: scale(0.96);
+            box-shadow: 0 0 15px #ff007f, 0 0 10px #ffee32;
+        }
+
+        /* Ubah suai tambahan jika skrin tersangat kecil (cth: iPhone SE) */
+        @media (max-width: 360px) {
+            .main-title { font-size: 1.5rem; }
+            .desc-text { font-size: 0.85rem; margin-bottom: 2rem; }
+            .action-button { font-size: 1.1rem; padding: 14px 0; }
+            .main-container { padding: 2.5rem 1.2rem 2rem 1.2rem; }
+            .back-btn { top: 12px; left: 12px; padding: 8px 16px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="space-overlay" id="starsContainer"></div>
+
+    <a href="" class="back-btn" onclick="window.history.back(); return false;">← KEMBALI</a>
+
+    <div class="main-container">
+        <h1 class="main-title">Kuiz Alat Pertuturan</h1>
+        
+        <p class="desc-text">Untuk mula menjawab kuiz, sila klik pautan di bawah:</p>
+        
+        <div>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScuJhTRRqWvrntRy_pGzHviG5gRMB2mI60ueJaO1TxClrp8xA/viewform?usp=header" target="_blank" class="action-button">
+                🎯 Jawab Kuiz
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('starsContainer');
+        const starCount = 50; /* Optimum untuk kelancaran pemprosesan telefon */
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            
+            const size = Math.random() * 3 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            star.style.animationDuration = `${2 + Math.random() * 2}s`;
+            
+            container.appendChild(star);
+        }
+    </script>
+</body>
+</html>

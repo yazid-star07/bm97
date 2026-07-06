@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alat Pertuturan Pasif - Yazid Space</title>
+    <!-- Memasukkan Font Google Moden & Futuristik -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            min-height: 100vh;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 30% 20%, #3a0ca3 0%, #050014 60%),
+                        radial-gradient(circle at 80% 80%, #00f5d4 0%, #0a0028 70%),
+                        radial-gradient(circle at 50% 50%, #ff007f 0%, #050014 100%);
+            background-blend-mode: screen;
+            background-attachment: fixed;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem 1rem;
+        }
+
+        /* Lapisan Bintang Menggelap */
+        .space-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ffffff, 0 0 15px #00f5d4;
+            animation: flicker 3s infinite ease-in-out;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Butang Kembali Gempak - Dioptimumkan untuk HP */
+        .back-btn {
+            position: relative;
+            align-self: flex-start;
+            margin-bottom: 1.5rem;
+            z-index: 15;
+            display: inline-block;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 245, 212, 0.4);
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 245, 212, 0.1);
+        }
+
+        .back-btn:hover {
+            color: #050014;
+            background: linear-gradient(45deg, #00f5d4, #ffee32);
+            box-shadow: 0 0 20px #00f5d4;
+            transform: translateX(-3px);
+        }
+
+        /* Header Tajuk Kandungan */
+        .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 40%, #00f5d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            filter: drop-shadow(0 2px 15px rgba(0, 245, 212, 0.3));
+            word-wrap: break-word;
+        }
+
+        /* Bekas Kandungan Nota */
+        .content-container {
+            position: relative;
+            z-index: 10;
+            max-width: 750px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Reka Bentuk Kad Standard */
+        .info-card {
+            background: rgba(10, 5, 30, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 245, 212, 0.4);
+        }
+
+        /* Gaya khas untuk kad definisi pasif */
+        .definition-card { 
+            border-color: #ffee32; 
+            background: rgba(25, 20, 5, 0.65); 
+        }
+
+        .card-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #00f5d4;
+        }
+
+        .definition-text { 
+            font-size: 1rem; 
+            line-height: 1.6; 
+            color: rgba(255, 255, 255, 0.95); 
+            text-align: justify; 
+        }
+
+        /* Saiz seragam responsif untuk gambar */
+        .content-image {
+            width: 100%;
+            max-width: 350px; 
+            height: auto; 
+            object-fit: contain; 
+            display: block;
+            margin: 0 auto 1.2rem auto;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 245, 212, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Gaya Senarai Isi Kandungan */
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .info-list li {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1.3rem;
+        }
+
+        .info-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00f5d4;
+        }
+
+        .highlight {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* --- SIFAT DINAMIK BUTANG HURUF KOTAK [ ] --- */
+        .sound-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 0, 127, 0.5);
+            color: #ff007f;
+            
+            /* Menggunakan 'em' supaya saiz butang sentiasa seimbang dengan saiz teks sekeliling */
+            padding: 0.1em 0.5em; 
+            font-size: 1em; 
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+            margin: 0 2px;
+            vertical-align: middle;
+        }
+
+        .sound-btn:hover {
+            background: rgba(255, 0, 127, 0.2);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
+        }
+
+        .sound-btn:active {
+            transform: scale(0.92);
+            background: #ff007f;
+            color: #ffffff;
+            box-shadow: 0 0 15px #ff007f;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (min-width: 768px) {
+            body, html { padding: 2rem 1rem; }
+            .back-btn { position: absolute; top: 20px; left: 20px; margin-bottom: 0; }
+            .header-section { margin-top: 4rem; margin-bottom: 2.5rem; }
+            .main-title { font-size: 2.5rem; }
+            .content-container { gap: 1.8rem; }
+            .info-card { padding: 2rem; }
+            .card-label { font-size: 1.1rem; }
+            .info-list li { font-size: 1.05rem; } 
+            .definition-text { font-size: 1.1rem; }
+        }
+
+        @media (max-width: 360px) {
+            .main-title { font-size: 1.7rem; }
+            .info-card { padding: 1.2rem; }
+            .info-list li { font-size: 0.9rem; } 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang & Kesan Bintang -->
+    <div class="space-overlay" id="starsContainer"></div>
+
+    <!-- Butang Kembali -->
+    <a href="jenis_alat_pertuturan.html" class="back-btn">← KEMBALI</a>
+
+    <!-- ELEMEN AUDIO (Menggunakan nama fail tepat: suara alatpertuturanpasif.mp3) -->
+    <audio id="speechAudio" autoplay preload="auto">
+        <source src="suara alatpertuturanpasif.mp3" type="audio/mpeg">
+        Browser anda tidak menyokong elemen audio.
+    </audio>
+
+    <!-- Tajuk Halaman Nota -->
+    <div class="header-section">
+        <h1 class="main-title">🛡️ Alat Pertuturan Pasif</h1>
+    </div>
+
+    <!-- Bekas Koleksi Kad Maklumat -->
+    <div class="content-container">
+        
+        <!-- DEFINISI ALAT PERTUTURAN PASIF -->
+        <div class="info-card definition-card">
+            <div class="card-label" style="color: #ffee32;">📖 DEFINISI</div>
+            <p class="definition-text">
+                <span class="highlight" style="color: #00f5d4;">Alat pertuturan pasif</span> (juga dikenali sebagai artikulator pasif) merujuk kepada organ-organ pertuturan yang <span class="highlight">kedudukannya statik dan tidak boleh digerakkan</span> semasa proses penghasilan bunyi bahasa. Organ-organ ini berfungsi sebagai titik tumpuan atau tapak sekatan bagi alat pertuturan aktif (seperti lidah) untuk menyentuh atau merapatinya bagi membentuk bunyi.
+            </p>
+        </div>
+
+        <!-- GIGI -->
+        <div class="info-card">
+            <div class="card-label">GIGI</div>
+            <img src="gigi.jpg" alt="Gigi" class="content-image">
+            <ul class="info-list">
+                <li>Alat pertuturan tidak boleh digerakkan dan berperanan sebagai tempat sekatan udara.</li>
+                <li>Membantu menghasilkan bunyi 
+                    <button class="sound-btn" onclick="playClickSound()">[f]</button> dan 
+                    <button class="sound-btn" onclick="playClickSound()">[v]</button>.
+                </li>
+            </ul>
+        </div>
+
+        <!-- GUSI -->
+        <div class="info-card">
+            <div class="card-label">GUSI</div>
+            <img src="gusi.png" alt="Gusi" class="content-image">
+            <ul class="info-list">
+                <li>Terletak selepas <span class="highlight">gigi hingga lelangit keras</span>.</li>
+                <li>Tempat lidah menyentuh untuk bunyi 
+                    <button class="sound-btn" onclick="playClickSound()">[t]</button>, 
+                    <button class="sound-btn" onclick="playClickSound()">[d]</button>, 
+                    <button class="sound-btn" onclick="playClickSound()">[n]</button>, 
+                    <button class="sound-btn" onclick="playClickSound()">[s]</button>.
+                </li>
+            </ul>
+        </div>
+
+        <!-- LELANGIT -->
+        <div class="info-card">
+            <div class="card-label">LELANGIT</div>
+            <img src="lelangit.jpg" alt="Lelangit" class="content-image">
+            <ul class="info-list">
+                <li>Terbahagi kepada dua iaitu <span class="highlight">lelangit keras dan lelangit lembut</span>.</li>
+                <li>Lelangit keras berada selepas gusi; lelangit lembut bersambung dengan anak tekak.</li>
+            </ul>
+        </div>
+
+        <!-- ANAK TEKAK -->
+        <div class="info-card">
+            <div class="card-label">ANAK TEKAK</div>
+            <img src="anaktekak.jpg" alt="Anak Tekak" class="content-image">
+            <ul class="info-list">
+                <li>Berada di belakang rongga mulut dan bersambung dengan lelangit lembut.</li>
+			    <li>Berfungsi bersama-sama lelangit lembut.</li>
+            </ul>
+        </div>
+
+        <!-- PITA SUARA -->
+        <div class="info-card">
+            <div class="card-label">PITA SUARA</div>
+            <img src="pita suara.jpg" alt="Pita Suara" class="content-image">
+            <ul class="info-list">
+                <li>Merupakan peti suara di ruang tengkorak dan mempunyai selaput suara yang lembut.</li>
+                <li>Jika bergetar maka bunyi bersuara terhasil; jika tidak, bunyi tidak bersuara terhasil.</li>
+            </ul>
+        </div>
+
+        <!-- RAHANG -->
+        <div class="info-card">
+            <div class="card-label">RAHANG</div>
+            <img src="rahang.jpg" alt="Rahang" class="content-image">
+            <ul class="info-list">
+                <li>Bahagian bertulang pada bahagian dagu yang boleh dibuka dan ditutup.</li>
+                <li>Mempengaruhi bukaan mulut bagi menghasilkan bunyi vokal tinggi atau rendah.</li>
+            </ul>
+        </div>
+
+        <!-- TENGGOROK -->
+        <div class="info-card">
+            <div class="card-label">TENGGOROK</div>
+            <img src="tenggorok.jpg" alt="Tenggorok" class="content-image">
+            <ul class="info-list">
+                <li>Merupakan saluran tempat keluarnya udara dari paru-paru.</li>
+                <li>Mempengaruhi resonansi suara.</li>
+            </ul>
+        </div>
+        
+    </div>
+
+    <!-- Skrip Dinamik & Kesan Bunyi -->
+    <script>
+        /* 1. SKRIP PENJANA BINTANG (Dioptimumkan untuk HP) */
+        const container = document.getElementById('starsContainer');
+        const starCount = 40;
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            
+            const size = Math.random() * 2.5 + 1;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            star.style.animationDuration = `${2 + Math.random() * 2}s`;
+            
+            container.appendChild(star);
+        }
+
+        /* 2. PENJANA BUNYI KLIK DIGITAL (Web Audio API) */
+        function playClickSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = 'sine'; 
+                osc.frequency.setValueAtTime(850, ctx.currentTime); // Pitch klik futuristik
+                osc.frequency.exponentialRampToValueAtTime(1250, ctx.currentTime + 0.05); 
+                
+                gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.08);
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+            } catch (e) {
+                console.log("Audio ditahan pelayar.");
+            }
+        }
+
+        /* 3. SISTEM AUTOPLAY AUDIO LATAR BELAKANG AGRESIF */
+        const audio = document.getElementById('speechAudio');
+
+        function mainkanAudioAutomasi() {
+            audio.play().then(() => {
+                console.log("Audio pasif berjaya dimainkan secara automatik!");
+                padamPengesan();
+            }).catch(error => {
+                console.log("Autoplay disekat sementara oleh browser. Menanti trigger skrin...");
+            });
+        }
+
+        function padamPengesan() {
+            document.removeEventListener('click', mainkanAudioAutomasi);
+            document.removeEventListener('touchstart', mainkanAudioAutomasi);
+            document.removeEventListener('mousemove', mainkanAudioAutomasi);
+            window.removeEventListener('scroll', mainkanAudioAutomasi);
+        }
+
+        window.addEventListener('load', mainkanAudioAutomasi);
+        document.addEventListener('click', mainkanAudioAutomasi);
+        document.addEventListener('touchstart', mainkanAudioAutomasi);
+        document.addEventListener('mousemove', mainkanAudioAutomasi);
+        window.addEventListener('scroll', mainkanAudioAutomasi);
+    </script>
+</body>
+</html>
